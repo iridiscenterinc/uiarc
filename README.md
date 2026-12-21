@@ -12,41 +12,53 @@
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
   <a href="https://uiarc.dev/docs/installation"><img alt="shadcn registry: @uiarc" src="https://img.shields.io/badge/shadcn%20registry-%40uiarc-111111?style=flat-square"></a>
   <a href="https://github.com/kuratlielia/uiarc/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kuratlielia/uiarc/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="122 components" src="https://img.shields.io/badge/components-122-7747ff?style=flat-square">
-  <img alt="15 blocks" src="https://img.shields.io/badge/blocks-15-7747ff?style=flat-square">
+  <img alt="122 components" src="https://img.shields.io/badge/components-122-0f62e6?style=flat-square">
+  <img alt="15 blocks" src="https://img.shields.io/badge/blocks-15-0f62e6?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
 </p>
 
 <p align="center">
   <a href="https://uiarc.dev/docs/introduction"><b>Docs</b></a>
   &nbsp;·&nbsp;
-  <a href="https://uiarc.dev/components"><b>Components</b></a>
+  <a href="https://uiarc.dev/components/all"><b>Components</b></a>
   &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a>
   &nbsp;·&nbsp;
   <a href="https://uiarc.dev/docs/ai"><b>AI and MCP</b></a>
   &nbsp;·&nbsp;
-  <a href="https://uiarc.dev/pro"><b>Pro</b></a>
+  <a href="https://uiarc.dev/pricing"><b>Pro</b></a>
 </p>
 
 <p align="center">
   Last updated December 21, 2026 · 122 components · 15 blocks
 </p>
 
-Arc is a library of React components and blocks with motion built in. Every item is plain source you own: CSS modules on a small set of design tokens, [Motion](https://motion.dev) for animation, keyboard support, and a reduced motion path for every animation. Install anything with the shadcn CLI or copy the files by hand. It works in Next.js and Vite, with or without Tailwind. This repository holds the free, open source part: **122 components and 15 blocks**, plus the design and motion tokens they share. Every one of them has a live preview at [uiarc.dev](https://uiarc.dev).
+Arc is a library of React components and blocks with motion built in. You install the source, so the code is yours to edit.
+
+- **122 free components and 15 free blocks**, from buttons and form fields to charts and full page sections
+- **One design system.** Every item reads the same tokens for color, radius, type and motion, in light and dark
+- **Motion with a reason.** [Motion](https://motion.dev) springs from shared presets, and a reduced motion path for every animation
+- **Accessible.** Semantic HTML and keyboard support throughout
+- **Plain CSS modules.** Works in Next.js and Vite, with or without Tailwind
+- **Made for AI tools.** An MCP server, an agent skill, llms.txt and Markdown docs
+
+Every item has a live preview at [uiarc.dev](https://uiarc.dev/components/all).
+
+> [!NOTE]
+> This is Arc v2, a new design for the whole library. Staying on v1? It is frozen on the [`v1` branch](https://github.com/kuratlielia/uiarc/tree/v1) and installs from its own registry: `"@uiarc-v1": "https://uiarc.dev/r/v1/{name}.json"`.
 
 ## Showcase
 
-A few favorites, recorded live from [uiarc.dev](https://uiarc.dev). Items marked <sup>Pro</sup> are part of [Arc Pro](https://uiarc.dev/pro) and are not in this repository; everything else installs from here for free.
+Recorded live from [uiarc.dev](https://uiarc.dev). Items marked <sup>Pro</sup> are part of [Arc Pro](#arc-pro) and are not in this repository. Everything else is free.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://uiarc.dev/pro"><picture>
+<a href="https://uiarc.dev/pricing"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/cover-flow-dark.webp">
 <img alt="Cover flow: A depth rail of photos you can throw, with soft grounded shadows and a quiet reflection." src="./.github/assets/showcase/cover-flow-light.webp" width="100%">
 </picture></a>
-<br><a href="https://uiarc.dev/pro"><b>Cover flow</b></a> <sup><a href="https://uiarc.dev/pro">Pro</a></sup><br>
+<br><a href="https://uiarc.dev/pricing"><b>Cover flow</b></a> <sup><a href="https://uiarc.dev/pricing">Pro</a></sup><br>
 <sub>A depth rail of photos you can throw, with soft grounded shadows and a quiet reflection.</sub>
 </td>
 <td width="50%" valign="top">
@@ -68,21 +80,21 @@ A few favorites, recorded live from [uiarc.dev](https://uiarc.dev). Items marked
 <sub>Monthly and yearly prices roll into each other, savings included.</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://uiarc.dev/pro"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/orbit-logos-dark.webp">
-<img alt="Orbit logos: Integrations orbit your product mark. Filter them by category." src="./.github/assets/showcase/orbit-logos-light.webp" width="100%">
+<a href="https://uiarc.dev/pricing"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/now-playing-dark.webp">
+<img alt="Now playing: A music player that opens from a small bar into the full cover, with a waveform you can scrub." src="./.github/assets/showcase/now-playing-light.webp" width="100%">
 </picture></a>
-<br><a href="https://uiarc.dev/pro"><b>Orbit logos</b></a> <sup><a href="https://uiarc.dev/pro">Pro</a></sup><br>
-<sub>Integrations orbit your product mark. Filter them by category.</sub>
+<br><a href="https://uiarc.dev/pricing"><b>Now playing</b></a> <sup><a href="https://uiarc.dev/pricing">Pro</a></sup><br>
+<sub>A music player that opens from a small bar into the full cover, with a waveform you can scrub.</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://uiarc.dev/pro"><picture>
+<a href="https://uiarc.dev/pricing"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/wallet-stack-dark.webp">
 <img alt="Wallet stack: Fan a stack of cards and lift one out to see its activity." src="./.github/assets/showcase/wallet-stack-light.webp" width="100%">
 </picture></a>
-<br><a href="https://uiarc.dev/pro"><b>Wallet stack</b></a> <sup><a href="https://uiarc.dev/pro">Pro</a></sup><br>
+<br><a href="https://uiarc.dev/pricing"><b>Wallet stack</b></a> <sup><a href="https://uiarc.dev/pricing">Pro</a></sup><br>
 <sub>Fan a stack of cards and lift one out to see its activity.</sub>
 </td>
 <td width="50%" valign="top">
@@ -104,11 +116,11 @@ A few favorites, recorded live from [uiarc.dev](https://uiarc.dev). Items marked
 <sub>Bounded steppers that say so when you reach the limit.</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://uiarc.dev/pro"><picture>
+<a href="https://uiarc.dev/pricing"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/activity-rings-dark.webp">
 <img alt="Activity rings: Daily goals sweep, count up and trace a second lap past 100%." src="./.github/assets/showcase/activity-rings-light.webp" width="100%">
 </picture></a>
-<br><a href="https://uiarc.dev/pro"><b>Activity rings</b></a> <sup><a href="https://uiarc.dev/pro">Pro</a></sup><br>
+<br><a href="https://uiarc.dev/pricing"><b>Activity rings</b></a> <sup><a href="https://uiarc.dev/pricing">Pro</a></sup><br>
 <sub>Daily goals sweep, count up and trace a second lap past 100%.</sub>
 </td>
 </tr>
@@ -119,7 +131,8 @@ A few favorites, recorded live from [uiarc.dev](https://uiarc.dev). Items marked
 - [Showcase](#showcase)
 - [Install](#install)
   - [Requirements](#requirements)
-  - [With the shadcn CLI](#with-the-shadcn-cli)
+  - [Next.js](#nextjs)
+  - [Vite](#vite)
   - [Copy and paste](#copy-and-paste)
 - [Usage](#usage)
 - [Theming](#theming)
@@ -135,20 +148,7 @@ A few favorites, recorded live from [uiarc.dev](https://uiarc.dev). Items marked
 
 ## Install
 
-Staying on v1? It is frozen on the [`v1` branch](https://github.com/kuratlielia/uiarc/tree/v1) and installs from its own namespace, `@uiarc-v1`.
-
-### Requirements
-
-- **React 19** with TypeScript. The source compiles under `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax`, and needs `lib` ES2023 or newer (a few items use `findLast`)
-- **Next.js** (App Router) or **Vite**
-- **[motion](https://www.npmjs.com/package/motion)** for animation. Some items also use [lucide-react](https://lucide.dev) or a [Radix UI](https://www.radix-ui.com) primitive; the CLI installs whatever an item needs.
-- The `@/*` import alias (Next.js and shadcn set it up by default)
-
-No Tailwind is required. Arc styles are CSS modules that read CSS variables.
-
-### With the shadcn CLI
-
-Register the `@uiarc` namespace once in `components.json`:
+Already have a `components.json`? Add the registry to it and install by name:
 
 ```json
 {
@@ -158,83 +158,105 @@ Register the `@uiarc` namespace once in `components.json`:
 }
 ```
 
-Then add items by name. Local dependencies, such as the components inside a block, come along automatically:
-
 ```bash
+npx shadcn@latest add @uiarc/arc-foundation
 npx shadcn@latest add @uiarc/button @uiarc/dialog
 ```
 
-Every item also installs from its full URL, without touching `components.json`:
-
-```bash
-npx shadcn@latest add https://uiarc.dev/r/button.json
-```
-
-Install the design tokens once per app with `npx shadcn@latest add @uiarc/arc-foundation`, then import them at the root of your app. Components only pull in the motion presets (`arc-motion-tokens`) and never reinstall `foundation.css`, so you can also keep the tokens in your own theme package.
+`arc-foundation` holds the design tokens. Install it once per app and import it at the root:
 
 ```tsx
 // app/layout.tsx (Next.js) or src/main.tsx (Vite)
 import "@/components/arc/foundation.css";
 ```
 
-<details>
-<summary><b>Setting up a new project</b></summary>
+Everything an item needs, such as the components inside a block, comes along with it. You can also install from a full URL, without the `registries` entry:
 
-<br>
+```bash
+npx shadcn@latest add https://uiarc.dev/r/button.json
+```
 
-**Next.js**
+> [!IMPORTANT]
+> Arc uses [Radix UI](https://www.radix-ui.com), so your `components.json` needs a Radix style such as `radix-nova` or `new-york`. In projects with a `base-` style (the `shadcn init` default), the CLI rewrites Radix props and some items stop compiling. See [the fix](#troubleshooting).
+
+### Requirements
+
+- **React 19** with TypeScript, and `lib` set to ES2023 or newer
+- **Next.js** (App Router) or **Vite**
+- The `@/*` import alias
+
+The CLI installs the npm packages an item needs: [motion](https://www.npmjs.com/package/motion) for animation, and for some items [Hugeicons](https://hugeicons.com) or a Radix UI primitive. Tailwind is not required.
+
+### Next.js
 
 ```bash
 npx create-next-app@latest my-app
 cd my-app
-npx shadcn@latest init
+npx shadcn@latest init -b radix
 ```
 
-Accept the default `@/*` import alias.
+Then add the `registries` entry from [Install](#install) to `components.json`.
 
-**Vite**
+### Vite
 
 ```bash
 npm create vite@latest my-app -- --template react-ts
 cd my-app
-npx shadcn@latest init
+npm install
 ```
 
-Map `@/*` to `src` in `tsconfig.json` and `vite.config.ts`, as shadcn expects:
+1. Map `@/*` to `src`. Add this to `compilerOptions` in both `tsconfig.json` and `tsconfig.app.json`:
 
-```json
-{
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": { "@/*": ["./src/*"] }
-  }
-}
-```
+   ```json
+   "paths": { "@/*": ["./src/*"] }
+   ```
 
-```ts
-import path from "node:path";
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+   And the alias to `vite.config.ts`:
 
-export default defineConfig({
-  plugins: [react()],
-  resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
-});
-```
+   ```ts
+   import { fileURLToPath } from "node:url";
+   import react from "@vitejs/plugin-react";
+   import { defineConfig } from "vite";
 
-</details>
+   export default defineConfig({
+     plugins: [react()],
+     resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+   });
+   ```
+
+2. Create `components.json` next to `package.json`. `shadcn init` stops without Tailwind, so write the file by hand:
+
+   ```json
+   {
+     "$schema": "https://ui.shadcn.com/schema.json",
+     "style": "new-york",
+     "rsc": false,
+     "tsx": true,
+     "tailwind": {
+       "config": "",
+       "css": "src/index.css",
+       "baseColor": "neutral",
+       "cssVariables": true
+     },
+     "aliases": {
+       "components": "@/components",
+       "utils": "@/lib/utils"
+     },
+     "registries": {
+       "@uiarc": "https://uiarc.dev/r/{name}.json"
+     }
+   }
+   ```
 
 ### Copy and paste
 
-1. Install the shared packages: `npm install motion lucide-react`.
-2. Copy `registry/foundation.css`, `registry/motion-tokens.ts` and `lib/motion-tokens.ts` from this repository into the same paths under your `@/` root, and import the CSS once at the root.
-3. Copy the item's folder from `registry/components/<id>/` or `registry/blocks/<id>/`, keeping the path. Copied files keep this repository's layout and import each other through `@/`; the CLI install above rewrites that for you. Its `public/r/<id>.json` file lists every file and npm package it needs.
-
-Each page on [uiarc.dev](https://uiarc.dev/components) also has a Manual tab with the exact files.
+1. Copy `registry/foundation.css`, `registry/motion-tokens.ts` and `lib/motion-tokens.ts` from this repository to the same paths under your `@/` root, and import the CSS once at the root of your app.
+2. Open `public/r/<id>.json` for the item you want. `files` lists every file it uses and `dependencies` every npm package.
+3. Copy those files, keeping their paths, and install the packages. Copied files import each other through `@/registry` and `@/lib`.
 
 ## Usage
 
-The CLI puts every file in an `arc/` folder under the `components` alias in your `components.json`, for example `components/arc/button/button.tsx`, or `src/components/arc/…` in a `src/` project or monorepo package. Arc files import each other with relative paths, so any alias setup works; move the `arc/` folder as a whole if you want it elsewhere. Use them like any local component:
+The CLI puts everything in an `arc/` folder under your `components` alias, for example `components/arc/button/button.tsx`. Use it like any local component:
 
 ```tsx
 import { Button } from "@/components/arc/button/button";
@@ -244,11 +266,11 @@ export default function Page() {
 }
 ```
 
-The code is yours: edit it, rename it, move it. There is no runtime package to keep in sync.
+Blocks land in `components/arc/blocks/<id>/`. Files inside `arc/` import each other with relative paths, so you can move the folder as a whole. There is no runtime package to keep in sync.
 
 ## Theming
 
-Components read semantic tokens, never raw colors. Change a token in `foundation.css` (`components/arc/foundation.css` after a CLI install) and every component follows, in both themes.
+Components read semantic tokens, never raw colors. Change a token in `components/arc/foundation.css` and every component follows.
 
 | Token | Used for |
 | --- | --- |
@@ -259,11 +281,11 @@ Components read semantic tokens, never raw colors. Change a token in `foundation
 | `--accent`, `--accent-strong`, `--accent-subtle` | Selection, progress and helpful context |
 | `--success`, `--warning`, `--danger` | Status, always paired with a label |
 | `--radius-control`, `--radius-panel`, `--radius-surface` | Controls, menus, cards |
-| `--font-display`, `--font-body` | Geist for headings, Inter for everything else |
+| `--font-display`, `--font-body` | Geist for headings, Inter for everything else. Load the fonts yourself, or point the tokens at your own |
 
 - **Dark mode:** set `data-theme="dark"` on `<html>`. Dark values are tuned separately, not inverted.
 - **Accent:** blue by default. Set `data-accent` on `<html>` to `neutral`, `violet`, `green`, `amber`, `orange`, `coral` or `rose`.
-- **Motion:** springs and durations live in `lib/motion-tokens.ts` (`components/arc/lib/motion-tokens.ts` after a CLI install). Every animation respects `prefers-reduced-motion`.
+- **Motion:** springs and durations live in `components/arc/lib/motion-tokens.ts`. Every animation respects `prefers-reduced-motion`.
 
 More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](https://uiarc.dev/docs/motion).
 
@@ -585,27 +607,49 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 ## AI tools
 
-Arc is built to be used from AI coding tools.
+**MCP server.** Lets Claude Code, Cursor, VS Code or Codex search Arc, read the docs and fetch source. You sign in once in the browser (in Claude Code, run `/mcp`). A free Arc account is enough.
 
-- **MCP server:** `https://uiarc.dev/api/mcp` (Streamable HTTP, no key needed for free items). Search, read docs and fetch source from Claude Code, Cursor, VS Code or Codex.
+```bash
+claude mcp add --transport http arc https://uiarc.dev/api/mcp
+```
 
-  ```bash
-  claude mcp add --transport http arc https://uiarc.dev/api/mcp
-  ```
+```bash
+codex mcp add arc --url https://uiarc.dev/api/mcp
+```
 
-- **llms.txt:** [`https://uiarc.dev/llms.txt`](https://uiarc.dev/llms.txt) for an index, [`llms-full.txt`](https://uiarc.dev/llms-full.txt) for everything in one file.
-- **Markdown docs:** every page has a Markdown version at `/components/<id>/markdown`.
+**Agent skill.** Teaches your agent how to choose, install and combine Arc items. It installs to `.claude/skills/arc/` in your project.
+
+```bash
+npx shadcn@latest add https://uiarc.dev/r/arc-skill.json
+```
+
+**Plain text docs.** [`llms.txt`](https://uiarc.dev/llms.txt) is the index and [`llms-full.txt`](https://uiarc.dev/llms-full.txt) has everything in one file. Every component page has a Markdown version, such as [`/components/button/markdown`](https://uiarc.dev/components/button/markdown).
 
 Setup for each client is in the [AI and MCP docs](https://uiarc.dev/docs/ai).
 
 ## Troubleshooting
 
 <details>
-<summary><b>Cannot find module <code>@/registry/...</code></b></summary>
+<summary><b>Type error: property <code>render</code> does not exist</b></summary>
 
 <br>
 
-Arc files import each other through the `@/*` alias. Map it to your project root in `tsconfig.json` (and in `vite.config.ts` for Vite). See [Setting up a new project](#with-the-shadcn-cli).
+Your `components.json` has a `base-` style, so the shadcn CLI rewrote `asChild` to `render` in the Arc files. Arc uses Radix UI. Change `"style"` to the Radix version (for example `base-nova` to `radix-nova`) and add the affected items again:
+
+```bash
+npx shadcn@latest add @uiarc/dialog --overwrite
+```
+
+`--overwrite` replaces your edits to those files. If you also use shadcn's own components with Base UI, switch the style back afterwards.
+
+</details>
+
+<details>
+<summary><b>Cannot find module <code>@/components/arc/...</code></b></summary>
+
+<br>
+
+Map the `@/*` alias in `tsconfig.json`, and in `vite.config.ts` and `tsconfig.app.json` for Vite. See [Vite](#vite). If you copied files by hand, `@/registry` and `@/lib` have to resolve too.
 
 </details>
 
@@ -614,7 +658,7 @@ Arc files import each other through the `@/*` alias. Map it to your project root
 
 <br>
 
-Import the tokens once at the root: `import "@/registry/foundation.css";`. If the file is missing, run `npx shadcn@latest add @uiarc/arc-foundation`.
+Import the tokens once at the root: `import "@/components/arc/foundation.css";`. If the file is missing, run `npx shadcn@latest add @uiarc/arc-foundation`.
 
 </details>
 
@@ -623,7 +667,7 @@ Import the tokens once at the root: `import "@/registry/foundation.css";`. If th
 
 <br>
 
-Add the `registries` entry to `components.json` (see [With the shadcn CLI](#with-the-shadcn-cli)), or install from the full URL: `npx shadcn@latest add https://uiarc.dev/r/<id>.json`.
+Add the `registries` entry to `components.json` (see [Install](#install)), or install from the full URL: `npx shadcn@latest add https://uiarc.dev/r/<id>.json`.
 
 </details>
 
@@ -697,10 +741,10 @@ public/r/<id>.json           prebuilt registry items, one per component or block
 
 ## Arc Pro
 
-[Arc Pro](https://uiarc.dev/pro) adds 208 more components and blocks on top of this library: galleries like the Cover flow above, wallet and finance surfaces, richer charts, and complete product screens. They follow the same rules as everything here: plain source you own, both themes, keyboard support and a reduced motion path.
+[Arc Pro](https://uiarc.dev/pricing) adds 208 more components, blocks and screens: galleries like the Cover flow above, wallets, richer charts, AI interfaces and complete product screens. They follow the same rules as everything here.
 
-- Source for every Pro component and block, installed with the same shadcn CLI through a personal token, or through the MCP server
-- Every new Pro release, plus fixes and updates to the pieces you already have
+- The source of every Pro item, installed with the same shadcn CLI or through the MCP server
+- Every new Pro release, and updates to the ones you have
 - Yearly, or one payment for lifetime access. See [pricing](https://uiarc.dev/pricing)
 
 Everything in this repository stays free and MIT licensed.
