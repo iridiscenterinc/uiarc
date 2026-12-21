@@ -11,9 +11,9 @@
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
   <a href="https://uiarc.dev/docs/installation"><img alt="shadcn registry: @uiarc" src="https://img.shields.io/badge/shadcn%20registry-%40uiarc-111111?style=flat-square"></a>
-  <a href="https://github.com/kuratlielia/arc-library/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kuratlielia/arc-library/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="121 components" src="https://img.shields.io/badge/components-121-7747ff?style=flat-square">
-  <img alt="22 blocks" src="https://img.shields.io/badge/blocks-22-7747ff?style=flat-square">
+  <a href="https://github.com/kuratlielia/uiarc/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kuratlielia/uiarc/ci.yml?branch=main&style=flat-square&label=CI"></a>
+  <img alt="122 components" src="https://img.shields.io/badge/components-122-7747ff?style=flat-square">
+  <img alt="15 blocks" src="https://img.shields.io/badge/blocks-15-7747ff?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
 </p>
 
@@ -29,7 +29,11 @@
   <a href="https://uiarc.dev/pro"><b>Pro</b></a>
 </p>
 
-Arc is a library of React components and blocks with motion built in. Every item is plain source you own: CSS modules on a small set of design tokens, [Motion](https://motion.dev) for animation, keyboard support, and a reduced motion path for every animation. Install anything with the shadcn CLI or copy the files by hand. It works in Next.js and Vite, with or without Tailwind. This repository holds the free, open source part: **121 components and 22 blocks**, plus the design and motion tokens they share. Every one of them has a live preview at [uiarc.dev](https://uiarc.dev).
+<p align="center">
+  Last updated December 21, 2026 · 122 components · 15 blocks
+</p>
+
+Arc is a library of React components and blocks with motion built in. Every item is plain source you own: CSS modules on a small set of design tokens, [Motion](https://motion.dev) for animation, keyboard support, and a reduced motion path for every animation. Install anything with the shadcn CLI or copy the files by hand. It works in Next.js and Vite, with or without Tailwind. This repository holds the free, open source part: **122 components and 15 blocks**, plus the design and motion tokens they share. Every one of them has a live preview at [uiarc.dev](https://uiarc.dev).
 
 ## Showcase
 
@@ -130,6 +134,8 @@ A few favorites, recorded live from [uiarc.dev](https://uiarc.dev). Items marked
 - [License](#license)
 
 ## Install
+
+Staying on v1? It is frozen on the [`v1` branch](https://github.com/kuratlielia/uiarc/tree/v1) and installs from its own namespace, `@uiarc-v1`.
 
 ### Requirements
 
@@ -256,16 +262,16 @@ Components read semantic tokens, never raw colors. Change a token in `foundation
 | `--font-display`, `--font-body` | Geist for headings, Inter for everything else |
 
 - **Dark mode:** set `data-theme="dark"` on `<html>`. Dark values are tuned separately, not inverted.
-- **Accent:** set `data-accent` on `<html>` to `neutral`, `violet`, `blue`, `green`, `amber`, `orange`, `coral` or `rose`.
+- **Accent:** blue by default. Set `data-accent` on `<html>` to `neutral`, `violet`, `green`, `amber`, `orange`, `coral` or `rose`.
 - **Motion:** springs and durations live in `lib/motion-tokens.ts` (`components/arc/lib/motion-tokens.ts` after a CLI install). Every animation respects `prefers-reduced-motion`.
 
 More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](https://uiarc.dev/docs/motion).
 
 ## Components
 
-121 free components, grouped as on the site. Click a name for the live preview and docs.
+122 free components, grouped as on the site. Click a name for the live preview and docs.
 
-[Actions](#actions) (20) · [Inputs](#inputs) (39) · [Disclosure](#disclosure) (14) · [Feedback](#feedback) (11) · [Data](#data) (32) · [Text](#text) (4) · [Special](#special) (1)
+[Actions](#actions) (18) · [Inputs](#inputs) (40) · [Disclosure](#disclosure) (14) · [Feedback](#feedback) (11) · [Data](#data) (33) · [Text](#text) (5) · [Special](#special) (1)
 
 ### Actions
 
@@ -278,7 +284,6 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 | [Split button](https://uiarc.dev/components/split-button) | A primary action with a menu of nearby alternatives. | `npx shadcn@latest add @uiarc/split-button` |
 | [Button group](https://uiarc.dev/components/button-group) | Related actions joined into one surface with hairline dividers: a hover highlight glides between segments, the pressed one answers in place, and an attached menu can close the row. | `npx shadcn@latest add @uiarc/button-group` |
 | [Floating button group](https://uiarc.dev/components/floating-button-group) | Separate soft buttons in a quiet tray, with one shared highlight that morphs from button to button as you move, and a pressed state that settles in place. | `npx shadcn@latest add @uiarc/floating-button-group` |
-| [Expanding button group](https://uiarc.dev/components/expanding-button-group) | Icon buttons in a compact group: the one you point at or focus grows to reveal its label while its neighbours slide aside, and an action confirms in place. | `npx shadcn@latest add @uiarc/expanding-button-group` |
 | [Copy button](https://uiarc.dev/components/copy-button) | Copy a value with immediate confirmation. | `npx shadcn@latest add @uiarc/copy-button` |
 | [Action swap](https://uiarc.dev/components/action-swap) | Swap an action label while preserving its place and intent. | `npx shadcn@latest add @uiarc/action-swap` |
 | [Icon morph](https://uiarc.dev/components/icon-morph) | Icons that morph between states: menu to close, play to pause, copy to check, and more. | `npx shadcn@latest add @uiarc/icon-morph` |
@@ -305,7 +310,6 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 | Component | Description | Install |
 | --- | --- | --- |
 | [Theme switcher](https://uiarc.dev/components/theme-switch) | Four smooth ways to move between light and dark appearance. | `npx shadcn@latest add @uiarc/theme-switch` |
-| [Eclipse](https://uiarc.dev/components/theme-switch-eclipse) | The next appearance crosses the page like an eclipse. | `npx shadcn@latest add @uiarc/theme-switch-eclipse` |
 | [Split](https://uiarc.dev/components/theme-switch-split) | The next appearance opens from a slim center seam. | `npx shadcn@latest add @uiarc/theme-switch-split` |
 | [Rise](https://uiarc.dev/components/theme-switch-rise) | The next appearance rises into place. | `npx shadcn@latest add @uiarc/theme-switch-rise` |
 
@@ -322,6 +326,7 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 | [Search field](https://uiarc.dev/components/search-field) | A recognizable search entry point with clear affordances. | `npx shadcn@latest add @uiarc/search-field` |
 | [Expanding search](https://uiarc.dev/components/expanding-search) | An icon that morphs into a search field with results beneath it. | `npx shadcn@latest add @uiarc/expanding-search` |
 | [Inline edit](https://uiarc.dev/components/inline-edit) | Rename in place: the text becomes a field without moving. | `npx shadcn@latest add @uiarc/inline-edit` |
+| [Form field](https://uiarc.dev/components/form-field) | Wraps any control with a label, a required or optional marker, a hint and a character count. Errors swap in on a reserved line, so the form never shifts. | `npx shadcn@latest add @uiarc/form-field` |
 
 **Special inputs**
 
@@ -448,6 +453,8 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 | [Avatar](https://uiarc.dev/components/avatar) | A compact identity marker for people and accounts. | `npx shadcn@latest add @uiarc/avatar` |
 | [Avatar group](https://uiarc.dev/components/avatar-group) | Show a team or set of contributors in a small space. | `npx shadcn@latest add @uiarc/avatar-group` |
 | [Badge](https://uiarc.dev/components/badge) | A small label for status, category, or metadata. | `npx shadcn@latest add @uiarc/badge` |
+| [Kbd](https://uiarc.dev/components/kbd) | Keyboard keys and shortcuts drawn as crisp key caps, \u2318 or Ctrl by platform, that press down in sync when the shortcut is used. | `npx shadcn@latest add @uiarc/kbd` |
+| [Status dot](https://uiarc.dev/components/status-dot) | A small status mark for online, busy, away, degraded or offline, each with its own shape, a calm pulse while live and a label that morphs without a width jump. | `npx shadcn@latest add @uiarc/status-dot` |
 
 **Cards**
 
@@ -492,7 +499,6 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 | Component | Description | Install |
 | --- | --- | --- |
 | [Timeline](https://uiarc.dev/components/timeline) | Follow what happened, newest first, grouped by day. | `npx shadcn@latest add @uiarc/timeline` |
-| [Comment thread](https://uiarc.dev/components/comment-thread) | Threaded comments with replies, reactions, mentions, inline edit, and resolve. | `npx shadcn@latest add @uiarc/comment-thread` |
 | [Chat thread](https://uiarc.dev/components/chat-thread) | A chat thread with grouped messages, reactions, read receipts, typing, and a composer with attachments. | `npx shadcn@latest add @uiarc/chat-thread` |
 
 **Media**
@@ -513,6 +519,7 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 | [In-view title](https://uiarc.dev/components/in-view-title) | Bring a section title in as it scrolls into view. | `npx shadcn@latest add @uiarc/in-view-title` |
 | [Text morph](https://uiarc.dev/components/text-morph) | Morph a label into its next state, letter by letter. | `npx shadcn@latest add @uiarc/text-morph` |
 | [Text shimmer](https://uiarc.dev/components/text-shimmer) | Show ongoing work with a calm light across the words. | `npx shadcn@latest add @uiarc/text-shimmer` |
+| [Wave text](https://uiarc.dev/components/wave-text) | Letters ride a springy travelling wave on hover or in view, with wave, bounce, and scatter variants. | `npx shadcn@latest add @uiarc/wave-text` |
 
 ### Special
 
@@ -524,7 +531,7 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 ## Blocks
 
-22 free blocks: complete sections and screens built from Arc components.
+15 free blocks: complete sections and screens built from Arc components.
 
 ### App shell
 
@@ -540,7 +547,6 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 | Block | Description | Install |
 | --- | --- | --- |
 | [Sign up form](https://uiarc.dev/components/blocks/signup-form) | An account creation flow with field validation, password strength, and a clear completion state. | `npx shadcn@latest add @uiarc/signup-form` |
-| [Sign in](https://uiarc.dev/components/blocks/sign-in) | A sign in card that morphs from email to a six digit code to your account. | `npx shadcn@latest add @uiarc/sign-in` |
 | [Centered login](https://uiarc.dev/components/blocks/login-centered) | A passkey-first login card on a quiet ring backdrop that morphs through email and code. | `npx shadcn@latest add @uiarc/login-centered` |
 | [OTP input](https://uiarc.dev/components/blocks/otp-input) | A six digit verification flow with paste support and keyboard navigation. | `npx shadcn@latest add @uiarc/otp-input` |
 
@@ -549,18 +555,6 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 | Block | Description | Install |
 | --- | --- | --- |
 | [Plan comparison](https://uiarc.dev/components/blocks/plan-comparison) | Compare meaningful differences between plans and billing periods. | `npx shadcn@latest add @uiarc/plan-comparison` |
-
-### Media
-
-| Block | Description | Install |
-| --- | --- | --- |
-| [File upload](https://uiarc.dev/components/blocks/file-upload) | A complete file selection flow with constraints, progress, and error feedback. | `npx shadcn@latest add @uiarc/file-upload` |
-
-### Heroes
-
-| Block | Description | Install |
-| --- | --- | --- |
-| [Hero section](https://uiarc.dev/components/blocks/hero-section) | Three full screen SaaS heroes: a live dashboard rising from the bottom edge over a drifting mesh, a workflow graph that routes sample events node by node, and editorial type over a mesh gradient. | `npx shadcn@latest add @uiarc/hero-section` |
 
 ### Features
 
@@ -579,19 +573,15 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Changelog feed](https://uiarc.dev/components/blocks/changelog-feed) | Release notes you can filter, open in place, and scroll through month by month. | `npx shadcn@latest add @uiarc/changelog-feed` |
 | [FAQ section](https://uiarc.dev/components/blocks/faq-section) | FAQs as an accordion, a topic rail, or a searchable list that highlights matches. | `npx shadcn@latest add @uiarc/faq-section` |
 | [Contact section](https://uiarc.dev/components/blocks/contact-section) | A validated contact form that morphs into a confirmation, support channels, and office cards with local times. | `npx shadcn@latest add @uiarc/contact-section` |
-| [Blog grid](https://uiarc.dev/components/blocks/blog-grid) | A blog index with a featured post, category filter, post cards, pagination and an in-place reader. | `npx shadcn@latest add @uiarc/blog-grid` |
 
 ### Headers and footers
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Site header](https://uiarc.dev/components/blocks/site-header) | A sticky website header that turns solid on scroll, with a gliding active link, mega menu panels, and a mobile sheet. | `npx shadcn@latest add @uiarc/site-header` |
 | [Site footer](https://uiarc.dev/components/blocks/site-footer) | A website footer with link columns and newsletter, a minimal layout, and a large fading Arc mark. | `npx shadcn@latest add @uiarc/site-footer` |
 | [CTA section](https://uiarc.dev/components/blocks/cta-section) | A call to action as a centered closing section, a split beside a setup card that completes itself, or a dismissible banner. | `npx shadcn@latest add @uiarc/cta-section` |
-| [Newsletter signup](https://uiarc.dev/components/blocks/newsletter-signup) | An email signup framed by a stack of past issues; subscribing drops the next issue, addressed to you, onto the front. | `npx shadcn@latest add @uiarc/newsletter-signup` |
 
 ## AI tools
 
@@ -666,7 +656,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 `link` receives `href` plus anchor attributes, and `image` receives `src`, `alt`, `width` and `height` or `fill`, `sizes` and `priority`, the same props next/image takes.
 
-A few blocks are Next.js page examples and still import `next/image` or `next/link` directly: [`changelog-feed`](https://uiarc.dev/components/blocks/changelog-feed), [`site-header`](https://uiarc.dev/components/blocks/site-header), [`newsletter-signup`](https://uiarc.dev/components/blocks/newsletter-signup). In another framework, replace `Image` with `<img>` (or `ArcImage` from `arc-provider`) and `Link` with `<a>`.
+A few blocks are Next.js page examples and still import `next/image` or `next/link` directly: none at the moment. In another framework, replace `Image` with `<img>` (or `ArcImage` from `arc-provider`) and `Link` with `<a>`.
 
 </details>
 
@@ -707,7 +697,7 @@ public/r/<id>.json           prebuilt registry items, one per component or block
 
 ## Arc Pro
 
-[Arc Pro](https://uiarc.dev/pro) adds 233 more components and blocks on top of this library: galleries like the Cover flow above, wallet and finance surfaces, richer charts, and complete product screens. They follow the same rules as everything here: plain source you own, both themes, keyboard support and a reduced motion path.
+[Arc Pro](https://uiarc.dev/pro) adds 208 more components and blocks on top of this library: galleries like the Cover flow above, wallet and finance surfaces, richer charts, and complete product screens. They follow the same rules as everything here: plain source you own, both themes, keyboard support and a reduced motion path.
 
 - Source for every Pro component and block, installed with the same shadcn CLI through a personal token, or through the MCP server
 - Every new Pro release, plus fixes and updates to the pieces you already have
