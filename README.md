@@ -741,7 +741,7 @@ public/r/<id>.json           prebuilt registry items, one per component or block
 
 ## Arc Pro
 
-[Arc Pro](https://uiarc.dev/pricing) adds 210 more components, blocks and screens: galleries like the Cover flow above, wallets, richer charts, AI interfaces and complete product screens. They follow the same rules as everything here.
+[Arc Pro](https://uiarc.dev/pricing) adds 211 more components, blocks and screens: galleries like the Cover flow above, wallets, richer charts, AI interfaces and complete product screens. They follow the same rules as everything here.
 
 - The source of every Pro item, installed with the same shadcn CLI or through the MCP server
 - Every new Pro release, and updates to the ones you have
