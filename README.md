@@ -12,7 +12,7 @@
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
   <a href="https://uiarc.dev/docs/installation"><img alt="shadcn registry: @uiarc" src="https://img.shields.io/badge/shadcn%20registry-%40uiarc-111111?style=flat-square"></a>
   <a href="https://github.com/kuratlielia/uiarc/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kuratlielia/uiarc/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="122 components" src="https://img.shields.io/badge/components-122-0f62e6?style=flat-square">
+  <img alt="123 components" src="https://img.shields.io/badge/components-123-0f62e6?style=flat-square">
   <img alt="15 blocks" src="https://img.shields.io/badge/blocks-15-0f62e6?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
 </p>
@@ -30,12 +30,12 @@
 </p>
 
 <p align="center">
-  Last updated December 24, 2026 · 122 components · 15 blocks
+  Last updated December 24, 2026 · 123 components · 15 blocks
 </p>
 
 Arc is a library of React components and blocks with motion built in. You install the source, so the code is yours to edit.
 
-- **122 free components and 15 free blocks**, from buttons and form fields to charts and full page sections
+- **123 free components and 15 free blocks**, from buttons and form fields to charts and full page sections
 - **One design system.** Every item reads the same tokens for color, radius, type and motion, in light and dark
 - **Motion with a reason.** [Motion](https://motion.dev) springs from shared presets, and a reduced motion path for every animation
 - **Accessible.** Semantic HTML and keyboard support throughout
@@ -291,9 +291,9 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 ## Components
 
-122 free components, grouped as on the site. Click a name for the live preview and docs.
+123 free components, grouped as on the site. Click a name for the live preview and docs.
 
-[Actions](#actions) (18) · [Inputs](#inputs) (40) · [Disclosure](#disclosure) (14) · [Feedback](#feedback) (11) · [Data](#data) (33) · [Text](#text) (5) · [Special](#special) (1)
+[Actions](#actions) (18) · [Inputs](#inputs) (40) · [Disclosure](#disclosure) (14) · [Feedback](#feedback) (11) · [Data](#data) (34) · [Text](#text) (5) · [Special](#special) (1)
 
 ### Actions
 
@@ -508,6 +508,7 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Component | Description | Install |
 | --- | --- | --- |
+| [Plan matrix](https://uiarc.dev/components/plan-matrix) | An interactive plan comparison with column highlight, sticky plan header, collapsible categories, and an only-differences switch. | `npx shadcn@latest add @uiarc/plan-matrix` |
 | [Sortable data table](https://uiarc.dev/components/sortable-data-table) | Compare structured records with sortable columns. | `npx shadcn@latest add @uiarc/sortable-data-table` |
 | [Tree table](https://uiarc.dev/components/tree-table) | A table with nested rows, tri-state selection, hierarchy-preserving sort, and lazy-loaded children. | `npx shadcn@latest add @uiarc/tree-table` |
 | [Tree view](https://uiarc.dev/components/tree-view) | Navigate nested folders and structured content. | `npx shadcn@latest add @uiarc/tree-view` |

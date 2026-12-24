@@ -2,6 +2,12 @@
 
 New free components and blocks ship regularly. Every entry links to its live preview on uiarc.dev.
 
+## 2026-12-24
+
+### Added
+
+- [Plan matrix](https://uiarc.dev/components/plan-matrix) (component): An interactive plan comparison with column highlight, sticky plan header, collapsible categories, and an only-differences switch.
+
 ## 2026-12-19
 
 ### Added
