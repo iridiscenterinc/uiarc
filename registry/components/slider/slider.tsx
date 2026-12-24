@@ -31,6 +31,8 @@ export interface SliderProps<T extends SliderValue = number> {
   format?: (value: number) => string;
   /** Show the value beside the label. The bubble over the thumb still appears while dragging or focused. */
   showValue?: boolean;
+  /** Show the value over the thumb while dragging or focused. Turn it off where the value beside the label is enough. */
+  bubble?: boolean;
   /** Accessible names for the two range thumbs. */
   thumbLabels?: [string, string];
   /** Content beside the track, such as an icon or a mute button. */
@@ -84,6 +86,8 @@ const slot: Variants = {
 };
 /* Reduced motion keeps a short fade and no travel. Its resting state matches `slot`, so either branch hydrates the same markup. */
 const still: Variants = { enter: { width: "auto", scale: 1, opacity: 0, y: 0, filter: "none" }, center: { width: "auto", scale: 1, opacity: 1, y: 0, filter: "none", transition: { duration: duration.instant } }, exit: { width: 0, opacity: 0, transition: { duration: 0 } } };
+/* Digit columns rest on width and opacity only, like `digitPresence`, for the same reason. */
+const stillDigit: Variants = { enter: { width: "auto", opacity: 0 }, center: { width: "auto", opacity: 1, transition: { duration: duration.instant } }, exit: { width: 0, opacity: 0, transition: { duration: 0 } } };
 
 /** A formatted value whose digits roll in the direction it moved and whose width follows new columns on a spring. */
 function RollingNumber({ value, text }: { value: number; text: string }) {
@@ -91,7 +95,7 @@ function RollingNumber({ value, text }: { value: number; text: string }) {
   const [trail, setTrail] = useState({ value, direction: 1 });
   if (trail.value !== value) setTrail({ value, direction: value > trail.value ? 1 : -1 });
   const direction = trail.value === value ? trail.direction : value > trail.value ? 1 : -1;
-  return <span className={styles.number}><AnimatePresence initial={false} custom={direction}>{partsOf(text).map(part => <motion.span key={part.key} className={"digit" in part ? styles.column : styles.symbol} custom={direction} variants={reduced ? still : "digit" in part ? digitPresence : slot} initial="enter" animate="center" exit="exit">
+  return <span className={styles.number}><AnimatePresence initial={false} custom={direction}>{partsOf(text).map(part => <motion.span key={part.key} className={"digit" in part ? styles.column : styles.symbol} custom={direction} variants={"digit" in part ? reduced ? stillDigit : digitPresence : reduced ? still : slot} initial="enter" animate="center" exit="exit">
     {"digit" in part ? <RollingDigit digit={part.digit} direction={direction} reduced={!!reduced} /> : part.text}
   </motion.span>)}</AnimatePresence></span>;
 }
@@ -124,7 +128,7 @@ function Thumb({ quiet, index, shown, value, text, low, high, ariaLabel, labelle
  * the velocity of the release; pressing the track springs the nearest thumb there. A bubble with rolling digits rides the thumb while
  * it is dragged or keyboard focused. Arrows, Shift+arrows, PageUp, PageDown, Home, and End work as in a native range input.
  */
-export function Slider<T extends SliderValue = number>({ label, value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step: stepProp = 1, largeStep, marks, minStepsBetweenThumbs = 0, format, showValue = true, thumbLabels, start, end, name, disabled, className }: SliderProps<T>) {
+export function Slider<T extends SliderValue = number>({ label, value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step: stepProp = 1, largeStep, marks, minStepsBetweenThumbs = 0, format, showValue = true, bubble = true, thumbLabels, start, end, name, disabled, className }: SliderProps<T>) {
   const reduced = useReducedMotion();
   const labelId = useId();
   const step = stepProp > 0 ? stepProp : 1;
@@ -357,7 +361,7 @@ export function Slider<T extends SliderValue = number>({ label, value, defaultVa
         </div>
         <div ref={thumbsRef} className={styles.thumbs}>
           {values.map((item, index) => <Thumb key={index} quiet={quiet === index} index={index} shown={thumbs[index]!.shown} value={item} text={formatValue(item)} low={lowOf(index, values)} high={highOf(index, values)}
-            ariaLabel={isRange ? names[index] : undefined} labelledBy={labelId} active={lastActive === index} lifted={dragging === index} bubble={dragging === index || keyFocus === index || linger === index} disabled={disabled}
+            ariaLabel={isRange ? names[index] : undefined} labelledBy={labelId} active={lastActive === index} lifted={dragging === index} bubble={bubble && (dragging === index || keyFocus === index || linger === index)} disabled={disabled}
             onKeyDown={event => onKeyDown(index, event)} onFocus={event => { if (!pointerFocus.current && event.currentTarget.matches(":focus-visible")) setKeyFocus(index); }} onBlur={() => { setKeyFocus(current => current === index ? null : current); setQuiet(current => current === index ? null : current); }} />)}
         </div>
       </div>

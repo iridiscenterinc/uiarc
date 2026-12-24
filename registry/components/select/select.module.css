@@ -59,3 +59,11 @@
 @media (prefers-reduced-motion: reduce) {
   :root .content { animation: none; }
 }
+
+/* Inline: only the value and a small chevron. The menu hangs from its right edge and is as wide as its options need.
+   The trigger is not positioned, so a row can stretch its hit area over itself. */
+.field[data-variant="inline"] .trigger { position: static; width: auto; min-height: 28px; gap: 6px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text-secondary); --focus-outline-offset: 3px; }
+.field[data-variant="inline"] .trigger[data-state="open"] { color: var(--foreground); }
+@media (hover: hover) and (pointer: fine) { .field[data-variant="inline"] .trigger:hover:not([data-disabled]) { background: none; color: var(--foreground); } }
+.field[data-variant="inline"] .trigger[data-state="open"] .chevron { transform: none; }
+.content[data-variant="inline"] { width: auto; min-width: 180px; }

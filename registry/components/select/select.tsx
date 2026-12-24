@@ -5,7 +5,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "@/registry/lib/icons";
-import { Tick02Icon, ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons";
+import { Tick02Icon, ArrowDown01Icon, ArrowUp01Icon, UnfoldMoreIcon } from "@hugeicons/core-free-icons";
 import { motionTokensV2 as motionTokens } from "@/lib/motion-tokens";
 import styles from "./select.module.css";
 
@@ -15,12 +15,15 @@ export interface SelectProps extends Omit<ComponentPropsWithoutRef<typeof Select
   placeholder?: string;
   id?: string;
   className?: string;
+  /** `inline` is the bare value with a small chevron, for rows that already show the label. The label stays for assistive tech. */
+  variant?: "field" | "inline";
+  "aria-describedby"?: string;
   /** `icon` is an optional leading glyph or logo (16px), shown in the list and in the trigger. */
   options: { value: string; label: string; icon?: ReactNode; disabled?: boolean }[];
 }
 
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(
-  { label, description, placeholder = "Select an option", options, id, className, disabled, onValueChange, ...rootProps },
+  { label, description, placeholder = "Select an option", options, id, className, disabled, onValueChange, variant = "field", "aria-describedby": describedBy, ...rootProps },
   ref,
 ) {
   const generatedId = useId();
@@ -33,14 +36,17 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   const shown = currentValue ? options[index]?.label ?? "" : placeholder;
   const shownIcon = currentValue ? options[index]?.icon : undefined;
 
+  const inline = variant === "inline";
+
   return (
-    <div className={styles.field}>
-      <label htmlFor={controlId}>{label}</label>
+    <div className={styles.field} data-variant={variant}>
+      {!inline && <label htmlFor={controlId}>{label}</label>}
       <SelectPrimitive.Root {...rootProps} disabled={disabled} onValueChange={(next) => { setUncontrolledValue(next); onValueChange?.(next); }}>
         <SelectPrimitive.Trigger
           ref={ref}
           id={controlId}
-          aria-describedby={hintId}
+          aria-describedby={describedBy ?? hintId}
+          aria-label={inline ? label : undefined}
           className={[styles.trigger, className].filter(Boolean).join(" ")}
         >
           {/* Radix keeps the real value for assistive tech; the visible copy below animates between values. */}
@@ -51,11 +57,11 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             </AnimatePresence>
           </span>
           <SelectPrimitive.Icon className={styles.chevron}>
-            <Icon icon={ArrowDown01Icon} size={16} />
+            <Icon icon={inline ? UnfoldMoreIcon : ArrowDown01Icon} size={inline ? 14 : 16} />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
         <SelectPrimitive.Portal>
-          <SelectPrimitive.Content className={styles.content} position="popper" sideOffset={4} collisionPadding={12}>
+          <SelectPrimitive.Content className={styles.content} data-variant={variant} position="popper" align={inline ? "end" : undefined} sideOffset={4} collisionPadding={12}>
             <SelectPrimitive.ScrollUpButton className={styles.scrollButton}>
               <Icon icon={ArrowUp01Icon} size={16} />
             </SelectPrimitive.ScrollUpButton>

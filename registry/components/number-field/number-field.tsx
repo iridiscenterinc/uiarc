@@ -84,11 +84,13 @@ const slot: Variants = {
 const rest = (opacity: number) => ({ width: "auto", scale: 1, opacity, y: 0, filter: "none" });
 const still: Variants = { enter: rest(0), center: { ...rest(1), transition: { duration: duration.instant } }, exit: { width: 0, opacity: 0, transition: { duration: 0 } } };
 const cut: Variants = { enter: rest(1), center: { ...rest(1), transition: { duration: 0 } }, exit: { width: 0, opacity: 0, transition: { duration: 0 } } };
+/* Digit columns rest on width and opacity only, like `digitPresence`, for the same reason. */
+const stillDigit: Variants = { enter: { width: "auto", opacity: 0 }, center: { width: "auto", opacity: 1, transition: { duration: duration.instant } }, exit: { width: 0, opacity: 0, transition: { duration: 0 } } };
 
 function Digits({ value, format, direction, instant }: { value: number; format: Intl.NumberFormat; direction: number; instant: boolean }) {
   const reduced = useReducedMotion();
   const variants = instant ? cut : reduced ? still : slot;
-  return <AnimatePresence initial={false} custom={direction}>{partsOf(value, format).map(part => <motion.span key={part.key} className={"digit" in part ? styles.column : styles.symbol} custom={direction} variants={"digit" in part && !instant && !reduced ? digitPresence : variants} initial="enter" animate="center" exit="exit">
+  return <AnimatePresence initial={false} custom={direction}>{partsOf(value, format).map(part => <motion.span key={part.key} className={"digit" in part ? styles.column : styles.symbol} custom={direction} variants={"digit" in part && !instant ? reduced ? stillDigit : digitPresence : variants} initial="enter" animate="center" exit="exit">
     {"digit" in part ? <RollingDigit digit={part.digit} direction={direction} reduced={instant || !!reduced} /> : part.text}
   </motion.span>)}</AnimatePresence>;
 }
@@ -178,13 +180,14 @@ function LimitNote({ id, edge, text }: { id: string; edge: 1 | -1 | 0; text: str
   </motion.span>}</AnimatePresence>;
 }
 
-/** Pointer presses hold to repeat; keyboard and assistive clicks (detail 0) take one step. */
+/** Pointer presses hold to repeat; keyboard and assistive clicks (detail 0) take one step. Motion's press gesture sends its
+ * own pointerdown on Enter, without a pointer type; it must not count as a second step. */
 function StepButton({ toward, label, disabled, controls, limit, pressed, onPress, onRelease, onActivate }: { toward: 1 | -1; label: string; disabled?: boolean; controls: string; limit: boolean; pressed: boolean; onPress: () => void; onRelease: () => void; onActivate: () => void }) {
   const glyph = toward > 0 ? Plus : Minus;
   // A limit dims the button but keeps it focusable, so a press there shows the limit instead of dropping focus.
   // Mouse presses keep focus where it was: an open draft commits with the step, and the stepper never steals the ring.
   return <Button variant="ghost" size="sm" type="button" className={styles.step} disabled={disabled} aria-controls={controls} aria-label={`${toward > 0 ? "Increase" : "Decrease"} ${label}`} aria-disabled={limit || undefined} data-pressed={pressed || undefined}
-    onPointerDown={event => { if (event.button === 0) onPress(); }} onPointerUp={onRelease} onPointerLeave={onRelease} onPointerCancel={onRelease}
+    onPointerDown={event => { if (event.button === 0 && event.pointerType) onPress(); }} onPointerUp={onRelease} onPointerLeave={onRelease} onPointerCancel={onRelease}
     onMouseDown={event => event.preventDefault()} onClick={event => { if (event.detail === 0) onActivate(); }} onContextMenu={event => event.preventDefault()}>
     <span className={styles.icon}><Icon icon={glyph} /></span>
   </Button>;

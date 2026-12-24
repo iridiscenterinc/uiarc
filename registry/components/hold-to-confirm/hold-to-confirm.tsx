@@ -172,7 +172,7 @@ export function HoldToConfirm({ label, confirmedLabel = "Done", onConfirm, durat
   useEffect(() => () => { fill.current?.stop(); press.current?.stop(); }, []);
 
   function onPointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || !event.pointerType) return;
     pointerType.current = event.pointerType;
     event.currentTarget.setPointerCapture(event.pointerId);
     begin("pointer");
